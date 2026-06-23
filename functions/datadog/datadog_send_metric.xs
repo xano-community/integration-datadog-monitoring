@@ -21,8 +21,8 @@ function "datadog_send_metric" {
         var.update $metric_obj { value = $metric_obj|set:"points":[[$input.timestamp, $input.value]] }
       }
     }
-    var.update $metric_obj { value = $metric_obj|set_ifnotnull:"tags":$input.tags }
-    var.update $metric_obj { value = $metric_obj|set_ifnotnull:"host":$input.host }
+    var.update $metric_obj { value = $metric_obj|set_ifnotempty:"tags":$input.tags }
+    var.update $metric_obj { value = $metric_obj|set_ifnotempty:"host":$input.host }
 
     api.request {
       url = "https://api.datadoghq.com/api/v1/series"
@@ -36,7 +36,7 @@ function "datadog_send_metric" {
 
     precondition ($api_result.response.status == 202) {
       error_type = "standard"
-      error = "Datadog API error: " ~ $api_result.response.result
+      error = "Datadog API error: " ~ ($api_result.response.result|json_encode)
     }
 
     var $result { value = $api_result.response.result }

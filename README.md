@@ -7,7 +7,7 @@ Send custom events and metrics to Datadog from your Xano backend. Monitor applic
 | Function | Description |
 | --- | --- |
 | `datadog_send_event` | Submits a custom event to Datadog. |
-| `datadog_send_metric` | Submits custom metric data points to Datadog. |
+| `datadog_send_metric` | Submits a custom metric data point to Datadog. |
 
 ## Install
 
@@ -31,10 +31,10 @@ Claude will clone the repo and push the functions to your workspace.
    ```sh
    git clone https://github.com/xano-community/integration-datadog-monitoring.git
    cd integration-datadog-monitoring
-   xano workspace:push . -w <your-workspace-id>
+   xano workspace push . -w <your-workspace-id>
    ```
 
-   Replace `<your-workspace-id>` with the ID from `xano workspace:list`.
+   Replace `<your-workspace-id>` with the ID from `xano workspace list`.
 
 ## Configure Credentials
 
@@ -69,7 +69,7 @@ Posts a custom event to your Datadog event stream with a title, text body, prior
 
 ### `datadog_send_metric`
 
-Sends one or more custom metric data points to Datadog with a metric name, value, type (gauge, count, or rate), and optional tags. Metrics power Datadog dashboards and alerting. Ideal for tracking business metrics like sign-ups, revenue, or queue depth alongside your infrastructure data.
+Sends a custom metric data point to Datadog with a metric name, value, type (gauge, count, or rate), and optional tags. Metrics power Datadog dashboards and alerting. Ideal for tracking business metrics like sign-ups, revenue, or queue depth alongside your infrastructure data.
 
 ## License
 

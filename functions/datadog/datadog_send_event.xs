@@ -17,8 +17,8 @@ function "datadog_send_event" {
         priority: $input.priority
       }
     }
-    var.update $params { value = $params|set_ifnotnull:"tags":$input.tags }
-    var.update $params { value = $params|set_ifnotnull:"source_type_name":$input.source_type_name }
+    var.update $params { value = $params|set_ifnotempty:"tags":$input.tags }
+    var.update $params { value = $params|set_ifnotempty:"source_type_name":$input.source_type_name }
 
     api.request {
       url = "https://api.datadoghq.com/api/v1/events"
@@ -32,7 +32,7 @@ function "datadog_send_event" {
 
     precondition ($api_result.response.status == 202) {
       error_type = "standard"
-      error = "Datadog API error: " ~ $api_result.response.result
+      error = "Datadog API error: " ~ ($api_result.response.result|json_encode)
     }
 
     var $result { value = $api_result.response.result }
